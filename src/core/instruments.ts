@@ -61,7 +61,7 @@ export const instrument = (id: string): Instrument => byId.get(id) ?? DEFAULT_IN
 export const playbackRate = (pitch: number): number => 2 ** ((pitch - DEFAULT_PITCH) / 12);
 
 const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'] as const;
-const LOWEST_CLASS = 5; // every range starts on F#
+const LOWEST_CLASS = 6; // every range starts on F#
 
 /** 0 for C up to 11 for B. The same for every instrument; drums borrow it. */
 export const pitchClass = (pitch: number): number => (((pitch + LOWEST_CLASS) % 12) + 12) % 12;
