@@ -45,3 +45,26 @@ export const newSong = (laneId: string): Song => ({
   beatsPerBar: BEATS_PER_BAR.default,
   lanes: [newLane(laneId, 1)],
 });
+
+// ---- reading ----
+
+export const findLane = (song: Song, laneId: string | null | undefined): Lane | undefined =>
+  song.lanes.find((l) => l.id === laneId);
+
+export const noteAt = (lane: Lane, beat: number): Note | undefined => lane.notes.find((n) => n.beat === beat);
+
+/** The beat a new note at the end of the lane goes on. */
+export const appendBeat = (lane: Lane): number => {
+  const last = lane.notes.at(-1);
+  return last ? last.beat + 1 : lane.start;
+};
+
+/** How many beats the song lasts. */
+export const songLength = (song: Song): number =>
+  Math.max(0, ...song.lanes.map((l) => (l.notes.length ? appendBeat(l) : 0)));
+
+/** Beats before a note: since the note before it, or since the start for the first. */
+export const gapBefore = (lane: Lane, index: number): number =>
+  index === 0 ? lane.start : lane.notes[index]!.beat - lane.notes[index - 1]!.beat;
+
+export const minGap = (index: number): number => (index === 0 ? 0 : 1);
