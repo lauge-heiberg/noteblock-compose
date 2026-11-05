@@ -59,3 +59,26 @@ export const instrument = (id: string): Instrument => byId.get(id) ?? DEFAULT_IN
 
 /** How fast the game plays the sound file for a pitch. */
 export const playbackRate = (pitch: number): number => 2 ** ((pitch - DEFAULT_PITCH) / 12);
+
+const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'] as const;
+const LOWEST_CLASS = 5; // every range starts on F#
+
+/** 0 for C up to 11 for B. The same for every instrument; drums borrow it. */
+export const pitchClass = (pitch: number): number => (((pitch + LOWEST_CLASS) % 12) + 12) % 12;
+
+export const isBlackKey = (pitch: number): boolean => NOTE_NAMES[pitchClass(pitch)]!.endsWith('#');
+
+/** "F#4", or null for drums. */
+export function noteName(inst: Instrument, pitch: number): string | null {
+  if (inst.lowest === null) return null;
+  const midi = inst.lowest + pitch;
+  return `${NOTE_NAMES[midi % 12]}${Math.floor(midi / 12) - 1}`;
+}
+
+/** What to write on a note: its name, or for drums its number of clicks. */
+export const noteLabel = (inst: Instrument, pitch: number): string => noteName(inst, pitch) ?? `${pitch}`;
+
+export const rangeLabel = (inst: Instrument): string =>
+  inst.lowest === null ? 'Tromme, 0-24' : `${noteName(inst, 0)} til ${noteName(inst, MAX_PITCH)}`;
+
+export const clampPitch = (pitch: number): number => Math.min(MAX_PITCH, Math.max(0, Math.round(pitch)));
