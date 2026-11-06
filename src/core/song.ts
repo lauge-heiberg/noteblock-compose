@@ -68,3 +68,54 @@ export const gapBefore = (lane: Lane, index: number): number =>
   index === 0 ? lane.start : lane.notes[index]!.beat - lane.notes[index - 1]!.beat;
 
 export const minGap = (index: number): number => (index === 0 ? 0 : 1);
+
+// ---- editing ----
+
+export const setTempo = (song: Song, tempo: Partial<Pick<Song, 'ticksPerBeat' | 'beatsPerBar'>>): Song => ({
+  ...song,
+  ticksPerBeat: clamp(tempo.ticksPerBeat ?? song.ticksPerBeat, TICKS_PER_BEAT),
+  beatsPerBar: clamp(tempo.beatsPerBar ?? song.beatsPerBar, BEATS_PER_BAR),
+});
+
+export function addLane(song: Song, id: string): Song {
+  return { ...song, lanes: [...song.lanes, newLane(id, song.lanes.length + 1)] };
+}
+
+/** A song always keeps at least one lane. */
+export function removeLane(song: Song, laneId: string): Song {
+  if (song.lanes.length < 2 || !findLane(song, laneId)) return song;
+  return { ...song, lanes: song.lanes.filter((l) => l.id !== laneId) };
+}
+
+function editLane(song: Song, laneId: string, edit: (lane: Lane) => Lane): Song {
+  const lane = findLane(song, laneId);
+  if (!lane) return song;
+  const edited = edit(lane);
+  if (edited === lane) return song;
+  return { ...song, lanes: song.lanes.map((l) => (l === lane ? edited : l)) };
+}
+
+export const setLane = (song: Song, laneId: string, patch: Partial<Pick<Lane, 'name' | 'instrument' | 'muted'>>): Song =>
+  editLane(song, laneId, (lane) => ({ ...lane, ...patch }));
+
+const withNotes = (lane: Lane, notes: readonly Note[]): Lane => ({
+  ...lane,
+  notes,
+  start: notes[0]?.beat ?? lane.start,
+});
+
+/** Place a note on a beat, or retune the one already there. */
+export function putNote(song: Song, laneId: string, beat: number, pitch: number): Song {
+  return editLane(song, laneId, (lane) => {
+    const note = { beat: Math.max(0, Math.floor(beat)), pitch: clampPitch(pitch) };
+    if (noteAt(lane, note.beat)?.pitch === note.pitch) return lane;
+    const others = lane.notes.filter((n) => n.beat !== note.beat);
+    return withNotes(lane, [...others, note].sort((a, b) => a.beat - b.beat));
+  });
+}
+
+export function removeNote(song: Song, laneId: string, beat: number): Song {
+  return editLane(song, laneId, (lane) =>
+    noteAt(lane, beat) ? withNotes(lane, lane.notes.filter((n) => n.beat !== beat)) : lane,
+  );
+}
