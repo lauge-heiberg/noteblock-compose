@@ -67,7 +67,7 @@ export const songLength = (song: Song): number =>
 export const gapBefore = (lane: Lane, index: number): number =>
   index === 0 ? lane.start : lane.notes[index]!.beat - lane.notes[index - 1]!.beat;
 
-export const minGap = (index: number): number => (0);
+export const minGap = (index: number): number => (index === 0 ? 0 : 1);
 
 // ---- editing ----
 
