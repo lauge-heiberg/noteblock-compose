@@ -67,7 +67,7 @@ export const songLength = (song: Song): number =>
 export const gapBefore = (lane: Lane, index: number): number =>
   index === 0 ? lane.start : lane.notes[index]!.beat - lane.notes[index - 1]!.beat;
 
-export const minGap = (index: number): number => (index === 0 ? 0 : 1);
+export const minGap = (index: number): number => (0);
 
 // ---- editing ----
 
@@ -118,4 +118,17 @@ export function removeNote(song: Song, laneId: string, beat: number): Song {
   return editLane(song, laneId, (lane) =>
     noteAt(lane, beat) ? withNotes(lane, lane.notes.filter((n) => n.beat !== beat)) : lane,
   );
+}
+
+/** Set the beats before a note, moving it and everything after it in the lane. */
+export function setGap(song: Song, laneId: string, index: number, beats: number): Song {
+  return editLane(song, laneId, (lane) => {
+    const move = Math.max(minGap(index), Math.round(beats)) - gapBefore(lane, index);
+    if (move === 0) return lane;
+    if (!lane.notes.length) return { ...lane, start: lane.start + move };
+    return withNotes(
+      lane,
+      lane.notes.map((n, i) => (i < index ? n : { ...n, beat: n.beat + move })),
+    );
+  });
 }
