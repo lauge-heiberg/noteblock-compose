@@ -22,6 +22,11 @@ export class AudioEngine {
     );
   }
 
+  set volume(value: number) {
+    this.#volume = value;
+    if (this.#master) this.#master.gain.value = value;
+  }
+
   /** The clock to schedule by. The first use must follow a click or key press. */
   start(): AudioContext {
     if (!this.#context) {
@@ -46,5 +51,9 @@ export class AudioEngine {
     this.#playing.add(source);
     source.start(when);
   }
-}
+
+  silence(): void {
+    for (const source of this.#playing) source.stop();
+    this.#playing.clear();
+  }
 }
