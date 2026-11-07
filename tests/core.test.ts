@@ -61,3 +61,46 @@ describe('instruments', () => {
     expect([0, 12, 24].map(playbackRate)).toEqual([0.5, 1, 2]);
   });
 });
+
+describe('song', () => {
+  it('keeps notes in order, one per beat', () => {
+    const s = putNote(song(4, 1), 'a', 4, 3);
+    expect(lane(s).notes).toEqual([
+      { beat: 1, pitch: 12 },
+      { beat: 4, pitch: 3 },
+    ]);
+  });
+
+  it('returns the same song when nothing changes', () => {
+    const s = song(2);
+    expect(putNote(s, 'a', 2, 12)).toBe(s);
+    expect(removeNote(s, 'a', 3)).toBe(s);
+    expect(setGap(s, 'a', 0, 2)).toBe(s);
+    expect(removeLane(s, 'a')).toBe(s);
+  });
+
+  it('moves the rest of the lane with a gap, never closer than a beat', () => {
+    const s = song(1, 2, 5);
+    expect(beats(setGap(s, 'a', 1, 3))).toEqual([1, 4, 7]);
+    expect(beats(setGap(s, 'a', 2, -9))).toEqual([1, 2, 3]);
+    expect(beats(setGap(s, 'a', 0, -9))).toEqual([0, 1, 4]);
+  });
+
+  it('keeps a lead-in on an empty lane, and after deleting every note', () => {
+    const empty = setGap(newSong('a'), 'a', 0, 3);
+    expect(appendBeat(lane(empty))).toBe(3);
+    const cleared = removeNote(song(5), 'a', 5);
+    expect(gapBefore(lane(cleared), 0)).toBe(5);
+  });
+
+  it('keeps notes on their beats when the tempo changes', () => {
+    const s = setTempo(song(0, 3), { ticksPerBeat: 999 });
+    expect(s.ticksPerBeat).toBe(32);
+    expect(beats(s)).toEqual([0, 3]);
+  });
+
+  it('lasts until the end of its last note', () => {
+    expect(songLength(newSong('a'))).toBe(0);
+    expect(songLength(addLane(song(0, 3), 'b'))).toBe(4);
+  });
+});
