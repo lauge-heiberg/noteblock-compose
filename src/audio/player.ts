@@ -6,7 +6,7 @@ import { noteAt, songLength, type Song } from '../core/song';
 import { beatSeconds } from '../core/timing';
 import type { AudioEngine } from './engine';
 
-const LOOK_AHEAD = 0.05; // seconds
+const LOOK_AHEAD = 0.12; // seconds
 const CHECK_EVERY = 25; // milliseconds
 
 export interface Hit {
