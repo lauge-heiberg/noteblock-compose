@@ -101,7 +101,7 @@ export class Player {
     if (step) {
       const part = (now - step.time) / step.seconds;
       if (part >= 1 && !this.#upcoming.length && step.beat + 1 >= songLength(this.events.song())) {
-        this.stop();
+        this.#finish();
         return;
       }
       this.events.onPosition(step.beat + Math.min(1, part));
@@ -109,5 +109,12 @@ export class Player {
     this.#run.frame = requestAnimationFrame(() => this.#show());
   }
 
-}
+  /** The end of the song: stop moving, but let the last notes ring. */
+  #finish(): void {
+    const { timer } = this.#run!;
+    clearInterval(timer);
+    this.#run = null;
+    this.#current = null;
+    this.events.onStop();
+  }
 }
