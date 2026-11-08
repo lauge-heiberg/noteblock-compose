@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { History } from '../src/core/history';
 import { INSTRUMENTS, instrument, isBlackKey, noteLabel, noteName, playbackRate } from '../src/core/instruments';
+import { VERSION, parse, serialize } from '../src/core/save';
 import {
   addLane,
   appendBeat,
@@ -102,5 +104,50 @@ describe('song', () => {
   it('lasts until the end of its last note', () => {
     expect(songLength(newSong('a'))).toBe(0);
     expect(songLength(addLane(song(0, 3), 'b'))).toBe(4);
+  });
+});
+
+describe('save', () => {
+  it('reads back what it wrote', () => {
+    const s = addLane(setTempo(song(0, 3), { ticksPerBeat: 9, beatsPerBar: 3 }), 'b');
+    expect(parse(serialize(s))).toEqual(s);
+  });
+
+  it('refuses what is not a save it knows', () => {
+    for (const text of ['', '{}', '[]', 'null', JSON.stringify({ version: VERSION + 1, lanes: [{}] })]) {
+      expect(parse(text)).toBeNull();
+    }
+  });
+
+  it('repairs damaged parts', () => {
+    const s = parse(
+      JSON.stringify({
+        version: 1,
+        ticksPerBeat: 'fast',
+        lanes: [
+          { id: 'x', instrument: 'kazoo', notes: [{ beat: 2, pitch: 5 }, { beat: -1, pitch: 5 }, { beat: 1, pitch: 99 }, 7] },
+          { id: 'x', notes: 'none' },
+        ],
+      }),
+    )!;
+    expect(s.ticksPerBeat).toBe(8);
+    expect(s.lanes[0]).toMatchObject({ instrument: 'harp', start: 2, notes: [{ beat: 2, pitch: 5 }] });
+    expect(s.lanes[1]!.id).not.toBe('x');
+  });
+});
+
+describe('history', () => {
+  it('undoes and redoes, with one step per gesture', () => {
+    const h = new History<number>();
+    const drag = Symbol();
+    h.record(0);
+    h.record(1, drag);
+    h.record(2, drag);
+    expect(h.undo(3)).toBe(1);
+    expect(h.undo(1)).toBe(0);
+    expect(h.undo(0)).toBeUndefined();
+    expect(h.redo(0)).toBe(1);
+    h.record(1);
+    expect(h.redo(5)).toBeUndefined();
   });
 });
