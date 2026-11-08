@@ -10,6 +10,8 @@ export const VERSION = 1;
 const MAX_BEAT = 100_000;
 
 type Json = Record<string, unknown>;
+/** MIGRATIONS[n] turns a version n save into version n + 1. */
+const MIGRATIONS: Record<number, (save: Json) => Json> = {};
 
 const isObject = (v: unknown): v is Json => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isInt = (v: unknown, min: number, max: number): v is number =>
@@ -26,6 +28,7 @@ export function parse(text: string): Song | null {
     return null;
   }
   if (!isObject(save) || !isInt(save.version, 1, VERSION)) return null;
+  for (let v = save.version; v < VERSION; v++) save = MIGRATIONS[v]!(save as Json);
   return readSong(save as Json);
 }
 
