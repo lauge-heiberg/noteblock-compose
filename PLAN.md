@@ -12,19 +12,19 @@ demoen virker, men koden er noget rod. så: forfra, og ordentligt denne gang
 
 ## bruger
 
-- vite (som sidst)
+- vite (som sidst) - ok
 - typescript, så jeg ikke blander ticks og klik og slag sammen igen
-- svelte? prøver det
+- svelte, det er faktisk rart
 - kun en hjemmeside, ingen server
 
 ## husk
 
 - kun mojangs egne lyde (vi har fået lov)
 - tegn selv teksturerne
-- tests til det med noder og repeatere
-- fortryd knap
+- ~~tests til det med noder og repeatere~~ yay
+- fortryd knap (historikken er der, mangler selve knappen)
 
 ## ved ikke endnu
 
-- gemme noder i ticks eller slag??
+- ~~gemme noder i ticks eller slag??~~ slag! så kan tempoet ikke skubbe dem skæve
 - eksport til schematic, senere måske
