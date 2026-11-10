@@ -119,6 +119,57 @@ class Composer {
     this.listen({ laneId: lane.id, beat, pitch });
   }
 
+  // ---- the selected note ----
+
+  get selected(): { lane: Lane; note: Note } | null {
+    const lane = songs.findLane(this.#song, this.#selection?.laneId);
+    const note = lane && songs.noteAt(lane, this.#selection!.beat);
+    return note ? { lane, note } : null;
+  }
+
+  isSelected(laneId: string, beat: number): boolean {
+    return this.#selection?.laneId === laneId && this.#selection.beat === beat;
+  }
+
+  select(laneId: string, beat: number): void {
+    this.#selection = { laneId, beat };
+  }
+
+  deselect(): void {
+    this.#selection = null;
+  }
+
+  /** Select the next note in the lane, or the one before it, and listen to it. */
+  stepSelection(by: 1 | -1): void {
+    const at = this.selected;
+    const note = at?.lane.notes[at.lane.notes.indexOf(at.note) + by];
+    if (!at || !note) return;
+    this.select(at.lane.id, note.beat);
+    this.listen({ laneId: at.lane.id, ...note });
+  }
+
+  tuneSelection(by: number): void {
+    const at = this.selected;
+    if (at) this.tune(at.lane.id, at.note, at.note.pitch + by);
+  }
+
+  tune(laneId: string, note: Note, pitch: number, gesture?: symbol): void {
+    const tuned = clampPitch(pitch);
+    if (tuned === note.pitch) return;
+    this.putNote(laneId, note.beat, tuned, gesture);
+    this.select(laneId, note.beat);
+    this.listen({ laneId, beat: note.beat, pitch: tuned });
+  }
+
+  removeSelection(): void {
+    const at = this.selected;
+    if (!at) return;
+    const i = at.lane.notes.indexOf(at.note);
+    const next = at.lane.notes[i + 1] ?? at.lane.notes[i - 1];
+    this.removeNote(at.lane.id, at.note.beat);
+    if (next) this.select(at.lane.id, next.beat);
+  }
+
   // ---- sound ----
 
   get playing(): boolean {
