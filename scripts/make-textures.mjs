@@ -204,11 +204,62 @@ function copper([dark, mid, base, light], spots, share) {
   return t;
 }
 
+// ---- redstone ----
+
+const redstone = {
+  /** The note block: a wooden case around a dark front, where the note is written. */
+  noteblock() {
+    const n = noise(73, 5, 1.5, 0.3);
+    const wood = tones(['#5d3a26', '#6f4730', '#80553a', '#926547'], [2, 4, 4, 2]);
+    const front = tones(['#33201a', '#3b261e', '#432c23'], [2, 4, 2]);
+    const t = new Pixels().fill((x, y) => (Math.min(x, y, 15 - x, 15 - y) < 2 ? wood(n(x, y)) : front(n(y, x))));
+    t.bevel('#ab7d5a', '#3f2517').bevel('#2a1710', '#8a5e42', 2);
+    for (const [x, y] of [[1, 1], [14, 1], [1, 14], [14, 14]]) t.set(x, y, '#d9b45a');
+    return t;
+  },
+
+  /** A line of dust running down, on see-through ground. */
+  dust() {
+    const rnd = random(79);
+    const t = new Pixels();
+    const tone = tones(['#a01208', '#cc1c0e', '#ee3a22', '#ff6a4a'], [2, 4, 4, 1.5]);
+    for (let y = 0; y < SIZE; y++) {
+      const left = rnd() < 0.3 ? 5 : 6;
+      const right = rnd() < 0.3 ? 10 : 9;
+      for (let x = left; x <= right; x++) t.set(x, y, tone(rnd()));
+      if (rnd() < 0.3) t.set(rnd() < 0.5 ? 4 : 11, y, '#a01208c0');
+      if (rnd() < 0.15) t.set(rnd() < 0.5 ? 3 : 12, y, '#a0120880');
+    }
+    return t;
+  },
+
+  /** The line's input: a button on a stone plate. */
+  input() {
+    const t = speckle(83, [5, 3], ['#6d6d6d', '#7a7a7a', '#878787'], [1, 3, 2], 0.3).bevel('#a6a6a6', '#4c4c4c');
+    t.rect(4, 3, 8, 6, '#2e2e2e').rect(4, 3, 7, 5, '#b9b9b9').rect(5, 4, 6, 4, '#9a9a9a').rect(5, 7, 6, 1, '#777777');
+    // An arrow: the signal leaves downward.
+    return t.art(['ddddd', '.ddd.', '..d..'], { d: '#e02812' }, 5, 11).art(['ddddd'], { d: '#ff5a3c' }, 5, 10);
+  },
+};
+
+/** A repeater passing its signal down; the upper torch moves up with the delay. */
+function repeater(clicks) {
+  const t = speckle(89, [6, 4], ['#969696', '#a2a2a2', '#adadad'], [1, 4, 3], 0.25).bevel('#cdcdcd', '#6a6a6a');
+  t.rect(7, 2, 2, 12, '#6e0d06').rect(7, 2, 1, 12, '#a3170c');
+  const torch = (y) => {
+    t.rect(6, y, 4, 4, '#5d5d5d').rect(6, y, 3, 3, '#ff7d5a').rect(7, y + 1, 2, 2, '#ffd9c4').set(6, y + 3, '#8f1a0e').set(9, y, '#8f1a0e');
+  };
+  torch(11);
+  torch(9 - clicks * 2);
+  return t;
+}
+for (const n of [1, 2, 3, 4]) redstone[`repeater_${n}`] = () => repeater(n);
+
 // ---- output ----
 
 const out = path.join(import.meta.dirname, '..', 'assets', 'textures');
 const made = [];
-for (const [folder, set] of Object.entries({ block })) {
+for (const [folder, set] of Object.entries({ block, redstone })) {
   fs.mkdirSync(path.join(out, folder), { recursive: true });
   for (const [name, draw] of Object.entries(set)) {
     const texture = draw();
