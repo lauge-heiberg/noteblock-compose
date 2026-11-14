@@ -81,7 +81,56 @@ const block = {
     return t;
   },
 
+  gold() {
+    return metal({
+      edge: ['#fff6a8', '#b1791c'],
+      inner: ['#f7d74a', '#e3b52c'],
+      body: ['#e9bf33', '#f3cf43', '#fbe264', '#fff4a0'],
+      seed: 31,
+    });
+  },
+
+  ice() {
+    const t = speckle(37, [5, 5], ['#7ba6ee', '#8bb3f5', '#9bc0fa', '#acccfd'], [2, 4, 4, 1.5], 0.12);
+    const crack = [[0, 5], [1, 5], [2, 4], [3, 4], [4, 3], [5, 3], [6, 2], [7, 1], [8, 0]];
+    for (const [x, y] of crack) t.set(x, y, '#dcebff').set(x + 7, y + 8, '#dcebff').set(x + 7, y + 9, '#6c97e2');
+    for (const [x, y] of [[4, 9], [5, 10], [5, 11], [12, 3], [13, 4]]) t.set(x, y, '#c6dcff');
+    return t;
+  },
+
+  bone() {
+    const t = new Pixels();
+    const n = noise(41, 1.4, 6, 0.2);
+    const tone = tones(['#cfc7a6', '#dcd5b8', '#e8e3cb', '#f3efdd'], [2, 4, 5, 3]);
+    t.fill((x, y) => tone(n(x, y)));
+    for (const x of [4, 11]) t.rect(x, 0, 1, SIZE, '#bdb48f').rect(x + 1, 0, 1, SIZE, '#f8f5e8');
+    // Hollows in the bone.
+    for (const [x, y] of [[1, 3], [7, 8], [13, 4], [2, 12], [13, 13]]) t.rect(x, y, 2, 1, '#a79d78').rect(x, y + 1, 2, 1, '#8f8563');
+    return t;
+  },
+
+  iron() {
+    const t = new Pixels();
+    const n = noise(43, 7, 1.2, 0.15);
+    // Stacked bars, each lit along its top.
+    t.fill((x, y) => ['#f4f4f4', '#e2e2e2', '#d6d6d6', '#bcbcbc'][y % 4]);
+    t.fill((x, y) => (n(x, y) > 0.8 && y % 4 !== 3 ? '#ebebeb' : n(x, y) < 0.12 && y % 4 !== 0 ? '#cbcbcb' : null));
+    return t.bevel('#ffffff', '#8f8f8f');
+  },
+
 };
+
+/** A polished block of metal: a frame, and light falling across the plate. */
+function metal({ edge, inner, body, seed }) {
+  const n = noise(seed, 6, 6, 0.2);
+  const t = new Pixels().fill((x, y) => {
+    const band = (((x + y) % 11) + 11) % 11;
+    if (band === 3 || band === 4) return body[3];
+    if (band === 2 || band === 5) return body[2];
+    return n(x, y) > 0.55 ? body[1] : body[0];
+  });
+  return t.bevel(edge[0], edge[1]).bevel(inner[1], inner[0], 1);
+}
 
 // ---- output ----
 
