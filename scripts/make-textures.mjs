@@ -171,6 +171,10 @@ const block = {
     return new Pixels().fill((x, y) => tone(n(x, y)));
   },
 
+  copper: () => copper(['#a24f38', '#bd634a', '#d07a5d', '#e59a7c'], null, 0),
+  copper_exposed: () => copper(['#8a6350', '#a07864', '#b28d78', '#c8a893'], ['#75907a', '#8aa58c'], 0.22),
+  copper_weathered: () => copper(['#4f7a58', '#649168', '#7ba67b', '#97bd92'], ['#8f7a5a', '#a28c68'], 0.16),
+  copper_oxidized: () => copper(['#357c67', '#459279', '#58a98d', '#7cc4a8'], ['#63b89b', '#3f8a72'], 0.25),
 };
 
 /** A polished block of metal: a frame, and light falling across the plate. */
@@ -183,6 +187,21 @@ function metal({ edge, inner, body, seed }) {
     return n(x, y) > 0.55 ? body[1] : body[0];
   });
   return t.bevel(edge[0], edge[1]).bevel(inner[1], inner[0], 1);
+}
+
+/** Four riveted plates; `spots` of verdigris (or bare metal) cover a share. */
+function copper([dark, mid, base, light], spots, share) {
+  const n = noise(67, 5, 5, 0.25);
+  const patches = noise(71, 3.4, 3.4, 0.2);
+  const t = new Pixels().fill((x, y) => {
+    const [px, py] = [x % 8, y % 8];
+    if (px === 7 || py === 7) return dark;
+    if (px === 0 || py === 0) return light;
+    if (spots && patches(x, y) < share) return spots[patches(x, y) < share / 2 ? 1 : 0];
+    return n(x, y) > 0.6 ? base : mid;
+  });
+  for (const x of [2, 5, 10, 13]) for (const y of [2, 5, 10, 13]) if ((x + y) % 2) t.set(x, y, light).set(x, y + 1, dark);
+  return t;
 }
 
 // ---- output ----
