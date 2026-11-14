@@ -217,3 +217,23 @@ for (const [folder, set] of Object.entries({ block })) {
   }
 }
 console.log(`Tegnede ${made.length} teksturer i assets/textures`);
+
+const sheetAt = process.argv.indexOf('--sheet');
+if (sheetAt > 0) {
+  const [k, cols, gap] = [7, 9, 12];
+  const step = SIZE * k + gap;
+  const sheet = new Pixels(cols * step + gap, Math.ceil(made.length / cols) * step + gap).fill(() => '#3a4a5a');
+  made.forEach((t, i) => {
+    const big = t.scaled(k);
+    const [x0, y0] = [gap + (i % cols) * step, gap + Math.floor(i / cols) * step];
+    for (let y = 0; y < big.height; y++) {
+      for (let x = 0; x < big.width; x++) {
+        const from = (y * big.width + x) * 4;
+        const to = ((y0 + y) * sheet.width + x0 + x) * 4;
+        const a = big.data[from + 3] / 255;
+        for (let c = 0; c < 3; c++) sheet.data[to + c] = big.data[from + c] * a + sheet.data[to + c] * (1 - a);
+      }
+    }
+  });
+  fs.writeFileSync(process.argv[sheetAt + 1], sheet.png());
+}
