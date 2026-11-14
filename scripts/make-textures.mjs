@@ -255,11 +255,51 @@ function repeater(clicks) {
 }
 for (const n of [1, 2, 3, 4]) redstone[`repeater_${n}`] = () => repeater(n);
 
+// ---- surfaces of the interface, all low in contrast so text stays readable ----
+
+const surface = (seed, colors, size = [4, 2]) => speckle(seed, size, colors, [2, 4, 4, 2], 0.45);
+
+const gui = {
+  stone: () => surface(101, ['#5f6166', '#66686e', '#6d6f75', '#74767c']),
+  dark: () => surface(103, ['#26272b', '#2a2b30', '#2e2f34', '#323339']),
+  green: () => surface(107, ['#3f7a2f', '#458434', '#4b8d39', '#52973f']),
+  red: () => surface(109, ['#b12a1e', '#bd3023', '#c83729', '#d23f30']),
+  orange: () => surface(113, ['#cf8420', '#da8f28', '#e49a31', '#eda43b']),
+  slot: () => surface(127, ['#17181b', '#1a1b1e', '#1d1e22', '#202125']),
+
+  /** Behind everything: deep, dark bricks. */
+  deepslate() {
+    const n = noise(131, 4, 2, 0.4);
+    const tone = tones(['#1d1d21', '#222226', '#27272c', '#2c2c32'], [2, 4, 4, 1.5]);
+    return new Pixels().fill((x, y) => {
+      const row = Math.floor(y / 8);
+      const bx = (x + row * 4) % 8;
+      if (y % 8 === 7 || bx === 7) return '#131316';
+      if (y % 8 === 0 || bx === 0) return '#34343b';
+      return tone(n(x, y));
+    });
+  },
+
+  /** The bars: dark wooden boards. */
+  wood() {
+    const t = new Pixels();
+    for (let board = 0; board < 2; board++) {
+      const grain = noise(137 + board, 7, 1.3, 0.2);
+      const tone = tones(['#2f2014', '#372617', '#3e2b1b', '#46321f'], [2, 4, 4, 1.5]);
+      for (let y = 0; y < 8; y++) for (let x = 0; x < SIZE; x++) t.set(x, board * 8 + y, tone(grain(x, y)));
+      t.rect(0, board * 8, SIZE, 1, '#4f3924').rect(0, board * 8 + 7, SIZE, 1, '#1e140c');
+    }
+    t.rect(4, 0, 1, 8, '#1e140c').rect(12, 8, 1, 8, '#1e140c');
+    return t;
+  },
+
+};
+
 // ---- output ----
 
 const out = path.join(import.meta.dirname, '..', 'assets', 'textures');
 const made = [];
-for (const [folder, set] of Object.entries({ block, redstone })) {
+for (const [folder, set] of Object.entries({ block, redstone, gui })) {
   fs.mkdirSync(path.join(out, folder), { recursive: true });
   for (const [name, draw] of Object.entries(set)) {
     const texture = draw();
