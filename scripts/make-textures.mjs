@@ -118,6 +118,59 @@ const block = {
     return t.bevel('#ffffff', '#8f8f8f');
   },
 
+  soul_sand() {
+    const t = speckle(47, [3, 3], ['#3b2c22', '#4a382b', '#594435', '#695141'], [2, 4, 4, 2], 0.45);
+    // Faces pressed into the sand.
+    const face = ['.lll.', 'loool', 'ldldl', 'ooooo', '.ddd.', '.odo.'];
+    const p = { l: '#7d6350', o: '#51402f', d: '#1f1610' };
+    return t.art(face, p, 1, 1).art(face, p, 9, 8);
+  },
+
+  pumpkin() {
+    const n = noise(53, 2, 5, 0.3);
+    // Rounded ribs, dark in the grooves.
+    const shade = { 0: '#a3520f', 1: '#cc6d17', 2: '#e07d1f', 3: '#ec9233' };
+    const ribs = '0123210123321012';
+    const t = new Pixels().fill((x, y) => {
+      const c = shade[ribs[x]];
+      return n(x, y) > 0.88 ? '#f4a94c' : n(x, y) < 0.08 ? '#c1660f' : c;
+    });
+    t.rect(0, 0, SIZE, 1, '#b8620f').rect(0, 15, SIZE, 1, '#8a430b');
+    for (const x of [3, 8, 14]) t.rect(x, 0, 2, 1, '#7f9a36').set(x, 1, '#5f7a27');
+    return t;
+  },
+
+  emerald() {
+    // A cut gem: facets stepping in to a bright table.
+    const rings = ['#0f7a38', '#1fae52', '#35d672', '#22bd5c', '#3fe384'];
+    const t = new Pixels().fill((x, y) => {
+      const d = Math.min(x, y, 15 - x, 15 - y);
+      return rings[Math.min(4, Math.floor(d / 1.5))];
+    });
+    for (let i = 0; i < 6; i++) t.set(i, i, '#8af5b4').set(15 - i, 15 - i, '#0b6a2f').set(15 - i, i, '#2dc768').set(i, 15 - i, '#17914a');
+    t.rect(1, 0, 14, 1, '#6cf0a0').rect(0, 1, 1, 14, '#55e58d').rect(1, 15, 15, 1, '#0a5c29').rect(15, 1, 1, 14, '#0a5c29');
+    for (const [x, y] of [[7, 6], [6, 7], [8, 5]]) t.set(x, y, '#d8ffe6');
+    return t.set(9, 9, '#c0fbd6').set(10, 8, '#9bf5bd');
+  },
+
+  hay() {
+    const n = noise(59, 1.2, 5, 0.35);
+    const tone = tones(['#8a6a0c', '#b08d14', '#cba823', '#e0c23f', '#efd968'], [1.5, 3, 4, 3, 1.5]);
+    const t = new Pixels().fill((x, y) => tone(n(x, y)));
+    for (const y of [3, 11]) {
+      for (let x = 0; x < SIZE; x++) {
+        t.set(x, y, x % 3 ? '#b2432a' : '#c95a3b').set(x, y + 1, x % 3 ? '#83291a' : '#963525').set(x, y + 2, '#6b5108');
+      }
+    }
+    return t;
+  },
+
+  glowstone() {
+    const n = noise(61, 3.2, 3.2, 0.12);
+    const tone = tones(['#5e3d1b', '#8a5e29', '#c08a3a', '#ecc067', '#ffe39a', '#fffbe0'], [2, 3, 3, 3.5, 3, 2]);
+    return new Pixels().fill((x, y) => tone(n(x, y)));
+  },
+
 };
 
 /** A polished block of metal: a frame, and light falling across the plate. */
