@@ -52,3 +52,13 @@ input { user-select: text; }
 .red { --texture: url('../../assets/textures/gui/red.png'); --hi: #f58a7c; --lo: #6f150d; }
 .orange { --texture: url('../../assets/textures/gui/orange.png'); --hi: #ffd691; --lo: #8a5310; }
 .slot { --texture: url('../../assets/textures/gui/slot.png'); --hi: #4b4d55; --lo: #050506; }
+
+/* Scrollbars as stone sliders in a groove. */
+::-webkit-scrollbar { width: 16px; height: 16px; }
+::-webkit-scrollbar-track { background: #131316; }
+::-webkit-scrollbar-thumb {
+  background: url('../../assets/textures/gui/stone.png') 0 0 / 32px;
+  border: var(--px) solid var(--outline);
+  box-shadow: inset 2px 2px 0 #a3a5ab, inset -2px -2px 0 #3d3f44;
+}
+::-webkit-scrollbar-corner { background: #131316; }
