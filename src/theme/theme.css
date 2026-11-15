@@ -1,0 +1,54 @@
+/* The look of the whole app. Components use these and pick no colours of their
+   own. One pixel of art is 2 screen pixels in the interface and 3 on blocks. */
+
+:root {
+  --u: 16px; /* the unit everything is sized in */
+  --px: 2px; /* one pixel of interface art */
+  --tile: 48px; /* one block */
+
+  --text: #ffffff;
+  --text-dim: #a9abb3;
+  --shadow: #17181b;
+  --outline: #0b0b0d;
+  --redstone: #ee3a22;
+  --odd: #ffb347; /* ticks that repeaters can't make */
+  --lit: #ffe36b; /* what is playing now */
+  --screen: #7dff8a;
+
+  font: 16px/1 monospace;
+  color: var(--text);
+  image-rendering: pixelated;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html, body, #app { height: 100%; margin: 0; }
+body { overflow: hidden; background: var(--outline); user-select: none; }
+button, input { font: inherit; color: inherit; margin: 0; padding: 0; }
+input { user-select: text; }
+:focus-visible { outline: var(--px) solid var(--text); outline-offset: 0; }
+
+/* Text with the game's hard drop shadow. */
+.label { text-shadow: var(--px) var(--px) 0 var(--shadow); }
+
+/* A raised, textured surface: buttons, knobs, panels. */
+.bevel {
+  background: var(--texture) 0 0 / 32px;
+  border: var(--px) solid var(--outline);
+  box-shadow:
+    inset var(--px) var(--px) 0 var(--hi),
+    inset calc(var(--px) * -1) calc(var(--px) * -1) 0 var(--lo);
+}
+.bevel.sunken {
+  box-shadow:
+    inset var(--px) var(--px) 0 var(--lo),
+    inset calc(var(--px) * -1) calc(var(--px) * -1) 0 var(--hi);
+}
+.stone { --texture: url('../../assets/textures/gui/stone.png'); --hi: #a3a5ab; --lo: #3d3f44; }
+.dark { --texture: url('../../assets/textures/gui/dark.png'); --hi: #4b4d55; --lo: #17181b; }
+.green { --texture: url('../../assets/textures/gui/green.png'); --hi: #83cc6b; --lo: #24501a; }
+.red { --texture: url('../../assets/textures/gui/red.png'); --hi: #f58a7c; --lo: #6f150d; }
+.orange { --texture: url('../../assets/textures/gui/orange.png'); --hi: #ffd691; --lo: #8a5310; }
+.slot { --texture: url('../../assets/textures/gui/slot.png'); --hi: #4b4d55; --lo: #050506; }
