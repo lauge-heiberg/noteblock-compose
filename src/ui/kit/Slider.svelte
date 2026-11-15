@@ -20,6 +20,7 @@
   let track: HTMLElement;
   let part = $derived((value - min) / (max - min));
   let gesture: symbol | null = null;
+  let grab = 0; // where on the knob it is held, from its middle
 
   function set(to: number) {
     const next = Math.min(max, Math.max(min, Math.round(to)));
@@ -28,14 +29,16 @@
 
   function follow(e: PointerEvent) {
     const left = track.getBoundingClientRect().left + track.clientLeft + knob / 2;
-    set(min + ((e.clientX - left) / (track.clientWidth - knob)) * (max - min));
+    set(min + ((e.clientX - grab - left) / (track.clientWidth - knob)) * (max - min));
   }
 
   function press(e: PointerEvent) {
     if (e.button !== 0) return;
     track.setPointerCapture(e.pointerId);
     gesture = Symbol();
-    follow(e);
+    const held = (e.target as Element).closest('.knob')?.getBoundingClientRect();
+    grab = held ? e.clientX - (held.left + held.width / 2) : 0;
+    if (!held) follow(e);
   }
 
   function key(e: KeyboardEvent) {
