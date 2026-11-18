@@ -62,3 +62,7 @@ input { user-select: text; }
   box-shadow: inset 2px 2px 0 #a3a5ab, inset -2px -2px 0 #3d3f44;
 }
 ::-webkit-scrollbar-corner { background: #131316; }
+
+/* While dragging, the cursor keeps showing the way to drag. */
+body.drag-x * { cursor: ew-resize !important; }
+body.drag-y * { cursor: ns-resize !important; }
