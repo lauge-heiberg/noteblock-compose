@@ -9,6 +9,7 @@
   import Icon from '../kit/Icon.svelte';
   import NoteBlock from './NoteBlock.svelte';
   import { TILE, yOf } from './scale';
+  import Wire from './Wire.svelte';
 
   let { lane, height }: { lane: Lane; height: number } = $props();
 
@@ -52,8 +53,10 @@
   </header>
 
   <div class={['track', { muted: lane.muted }]} style:height="{height}px">
+    {#if !lane.notes.length && lane.start > 0}<Wire {lane} index={0} beats={lane.start} />{/if}
     <!-- By place in the lane, not by beat: dragging a delay moves the same elements. -->
     {#each lane.notes as note, i}
+      {#if gapBefore(lane, i) > 0}<Wire {lane} index={i} beats={gapBefore(lane, i)} />{/if}
       <NoteBlock {lane} {note} />
     {/each}
 

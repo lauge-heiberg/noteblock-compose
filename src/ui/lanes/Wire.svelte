@@ -1,0 +1,61 @@
+<script lang="ts">
+  // The redstone before a note: dust, and the repeaters that make the delay.
+  import { composer } from '../../app/composer.svelte';
+  import { minGap, type Lane } from '../../core/song';
+  import { delay, describeDelay, formatDelay } from '../../core/timing';
+  import { cssTexture, texture } from '../../theme/textures';
+  import { drag } from '../kit/drag';
+  import { TILE, TOP, yOf } from './scale';
+
+  interface Props {
+    lane: Lane;
+    /** The note it leads to; in an empty lane, where the first one will go. */
+    index: number;
+    beats: number;
+  }
+  let { lane, index, beats }: Props = $props();
+
+  const PIXELS_PER_BEAT = 96;
+
+  let to = $derived(lane.notes[index]?.beat ?? lane.start);
+  let from = $derived(to - beats);
+  let top = $derived(index === 0 ? TOP : yOf(from) + TILE);
+  let height = $derived(yOf(to) - top);
+  let built = $derived(delay(beats * composer.song.ticksPerBeat));
+  let live = $derived(!lane.muted && composer.beat !== null && composer.beat >= from && composer.beat < to);
+
+</script>
+
+<div class={['wire', { odd: built.spareTick, live }]} style:top="{top}px" style:height="{height}px">
+  <button
+    type="button"
+    class="line"
+    style:background-image={cssTexture('redstone/dust')}
+    aria-label="Pause på {beats} slag"
+    data-tip={`${beats} slag\n${describeDelay(built)}\nTræk ned eller op for at ændre\nKlik for at skrive det i slag`}
+    {@attach drag(() => ({
+      axis: 'y',
+      from: () => beats,
+      move: (start, distance, gesture) =>
+        composer.setGap(lane.id, index, start + Math.round(distance / PIXELS_PER_BEAT), gesture),
+    }))}
+  >
+  </button>
+    <span class="label">{formatDelay(built)}</span>
+</div>
+
+<style>
+  .wire { position: absolute; left: 50%; width: var(--tile); margin-left: calc(var(--tile) / -2); }
+  .line {
+    position: absolute; inset: 0; border: 0; background-color: transparent; background-size: var(--tile);
+    cursor: ns-resize; touch-action: none; filter: brightness(0.62);
+  }
+  .line:hover { filter: brightness(0.85); }
+  .live .line { filter: brightness(1.15); }
+  img { position: absolute; left: 0; width: var(--tile); height: var(--tile); }
+  span, input { position: absolute; left: calc(100% + 8px); top: 50%; translate: 0 -50%; }
+  span { pointer-events: none; white-space: nowrap; }
+  .odd span { color: var(--odd); }
+  input { width: 48px; height: 32px; padding: 0 6px; text-align: center; appearance: textfield; }
+  input::-webkit-inner-spin-button { display: none; }
+</style>
