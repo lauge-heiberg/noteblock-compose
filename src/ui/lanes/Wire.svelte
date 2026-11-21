@@ -24,6 +24,13 @@
   let built = $derived(delay(beats * composer.song.ticksPerBeat));
   let live = $derived(!lane.muted && composer.beat !== null && composer.beat >= from && composer.beat < to);
 
+  // Spread the repeaters over the tiles; if they don't all fit, show what does.
+  let repeaters = $derived.by(() => {
+    const tiles = Math.round(height / TILE);
+    const shown = built.repeaters.slice(0, tiles);
+    return shown.map((clicks, i) => ({ clicks, y: Math.floor(((i + 0.5) * tiles) / shown.length) * TILE }));
+  });
+
 </script>
 
 <div class={['wire', { odd: built.spareTick, live }]} style:top="{top}px" style:height="{height}px">
@@ -40,6 +47,9 @@
         composer.setGap(lane.id, index, start + Math.round(distance / PIXELS_PER_BEAT), gesture),
     }))}
   >
+    {#each repeaters as { clicks, y }}
+      <img src={texture(`redstone/repeater_${clicks}`)} alt="" style:top="{y}px" draggable="false" />
+    {/each}
   </button>
     <span class="label">{formatDelay(built)}</span>
 </div>
