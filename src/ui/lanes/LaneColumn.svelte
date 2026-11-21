@@ -53,6 +53,19 @@
   </header>
 
   <div class={['track', { muted: lane.muted }]} style:height="{height}px">
+    <button
+      type="button"
+      class="input"
+      style:background-image={cssTexture('redstone/input')}
+      aria-label="Start på linjen"
+      data-tip={'Start på linjen\nTræk ned eller op for pause før første node'}
+      {@attach drag(() => ({
+        axis: 'y',
+        from: () => lane.start,
+        move: (from, distance, gesture) => composer.setGap(lane.id, 0, from + Math.round(distance / 32), gesture),
+      }))}
+    ></button>
+
     {#if !lane.notes.length && lane.start > 0}<Wire {lane} index={0} beats={lane.start} />{/if}
     <!-- By place in the lane, not by beat: dragging a delay moves the same elements. -->
     {#each lane.notes as note, i}
