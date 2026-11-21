@@ -15,7 +15,7 @@
   }
   let { lane, index, beats }: Props = $props();
 
-  const PIXELS_PER_BEAT = 96;
+  const PIXELS_PER_BEAT = 32;
 
   let to = $derived(lane.notes[index]?.beat ?? lane.start);
   let from = $derived(to - beats);
