@@ -32,3 +32,15 @@
   <span>{noteLabel(inst, note.pitch)}</span>
   {#if inst.lowest !== null}<small>{note.pitch}</small>{/if}
 </button>
+
+<style>
+  .note {
+    position: absolute; left: 50%; width: var(--tile); height: var(--tile); margin-left: calc(var(--tile) / -2); z-index: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    border: 0; background-size: 100%; background-color: transparent; cursor: ew-resize; touch-action: none;
+  }
+  .note:hover { filter: brightness(1.2); }
+  small { color: var(--odd); }
+  .selected { outline: 2px solid var(--text); outline-offset: 2px; }
+  .playing { filter: brightness(1.45); box-shadow: 0 0 0 3px var(--lit); }
+</style>
