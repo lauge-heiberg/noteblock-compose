@@ -31,6 +31,17 @@
     return shown.map((clicks, i) => ({ clicks, y: Math.floor(((i + 0.5) * tiles) / shown.length) * TILE }));
   });
 
+  let typing = $state(false);
+  const focus = (input: HTMLInputElement) => input.select();
+  function commit(e: Event) {
+    const typed = parseFloat((e.target as HTMLInputElement).value);
+    typing = false;
+    if (Number.isFinite(typed)) composer.setGap(lane.id, index, typed);
+  }
+  function key(e: KeyboardEvent) {
+    if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
+    if (e.key === 'Escape') typing = false;
+  }
 </script>
 
 <div class={['wire', { odd: built.spareTick, live }]} style:top="{top}px" style:height="{height}px">
@@ -45,13 +56,18 @@
       from: () => beats,
       move: (start, distance, gesture) =>
         composer.setGap(lane.id, index, start + Math.round(distance / PIXELS_PER_BEAT), gesture),
+      click: () => (typing = true),
     }))}
   >
     {#each repeaters as { clicks, y }}
       <img src={texture(`redstone/repeater_${clicks}`)} alt="" style:top="{y}px" draggable="false" />
     {/each}
   </button>
+  {#if typing}
+    <input class="slot bevel sunken" type="number" min={minGap(index)} step="1" value={beats} aria-label="Slag" {@attach focus} onblur={commit} onkeydown={key} />
+  {:else}
     <span class="label">{formatDelay(built)}</span>
+  {/if}
 </div>
 
 <style>
