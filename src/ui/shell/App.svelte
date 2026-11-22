@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { handleShortcut } from '../../app/shortcuts';
   import ConfirmDialog from '../kit/ConfirmDialog.svelte';
   import Tooltip from '../kit/Tooltip.svelte';
   import LaneView from '../lanes/LaneView.svelte';
@@ -9,7 +10,7 @@
   };
 </script>
 
-<svelte:window oncontextmenu={contextmenu} />
+<svelte:window onkeydown={handleShortcut} oncontextmenu={contextmenu} />
 
 <div class="app">
   <div class="work">
