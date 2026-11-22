@@ -13,11 +13,20 @@
   let end = $derived(Math.max(...composer.song.lanes.map(appendBeat)));
   let height = $derived(Math.max(viewHeight - HEAD - 16, yOf(end) + TILE * 3));
 
+  // Keep the playbar in view, a little below the heads.
+  $effect(() => {
+    if (composer.position === null) return;
+    const y = yOf(composer.position);
+    if (y < view.scrollTop || y > view.scrollTop + viewHeight - HEAD - TILE) view.scrollTop = y - TILE;
+  });
 </script>
 
 <main bind:this={view} bind:clientHeight={viewHeight}>
   <div class="lanes">
     {#each composer.song.lanes as lane (lane.id)}<LaneColumn {lane} {height} />{/each}
+    {#if composer.position !== null}
+      <div class="playbar" style:transform="translateY({HEAD + yOf(composer.position)}px)"></div>
+    {/if}
   </div>
   <div class="add"><Button onclick={() => composer.addLane()}><Icon name="plus" /> Add lane</Button></div>
 </main>
