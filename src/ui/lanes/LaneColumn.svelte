@@ -7,6 +7,7 @@
   import { confirm } from '../kit/confirm.svelte';
   import { drag } from '../kit/drag';
   import Icon from '../kit/Icon.svelte';
+  import InstrumentPicker from './InstrumentPicker.svelte';
   import NoteBlock from './NoteBlock.svelte';
   import { TILE, yOf } from './scale';
   import Wire from './Wire.svelte';
@@ -45,7 +46,7 @@
       {/if}
     </div>
     <div class="row">
-      <span class="label">{instrument(lane.instrument).name}</span>
+      <InstrumentPicker {lane} />
       <Button square tone={lane.muted ? 'red' : 'stone'} tip={lane.muted ? 'Slå lyd til' : 'Slå lyd fra'} aria-pressed={lane.muted} onclick={() => composer.setLane(lane.id, { muted: !lane.muted })}>
         <Icon name={lane.muted ? 'muted' : 'sound'} />
       </Button>
