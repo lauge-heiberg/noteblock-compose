@@ -69,7 +69,7 @@
   .current:hover { filter: brightness(1.2); }
 
   .menu { position: fixed; inset: auto; margin: 0; padding: 12px; color: inherit; }
-  .slots { display: grid; grid-template-columns: repeat(4, 48px); gap: 2px; margin-bottom: 10px; }
+  .slots { display: grid; grid-template-columns: repeat(5, 48px); gap: 2px; margin-bottom: 10px; }
   .item { width: 48px; height: 48px; display: grid; place-items: center; cursor: pointer; }
   .item img { width: 32px; height: 32px; }
   .item:hover, .item:focus-visible { filter: brightness(1.3); }
