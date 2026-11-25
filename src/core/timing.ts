@@ -38,7 +38,7 @@ export const formatDelay = ({ clicks, spareTick }: Delay): string => (spareTick 
 
 export function describeDelay(d: Delay): string {
   const lines = [`${d.ticks} game ticks, ${d.ticks / TICKS_PER_SECOND} s`];
-  if (d.repeaters.length) lines.push(`Repeatere: ${d.repeaters.join(' + ')}`);
-  if (d.spareTick) lines.push('Plus 1 game tick, det kan repeatere ikke');
+  if (d.repeaters.length) lines.push(`Repeaters: ${d.repeaters.join(' + ')}`);
+  if (d.spareTick) lines.push('Plus 1 game tick, which repeaters cannot make');
   return lines.join('\n');
 }

@@ -33,7 +33,7 @@ const clamp = (v: number, { min, max }: { min: number; max: number }) => Math.mi
 
 export const newLane = (id: string, number: number): Lane => ({
   id,
-  name: `Bane ${number}`,
+  name: `Lane ${number}`,
   instrument: DEFAULT_INSTRUMENT.id,
   muted: false,
   start: 0,

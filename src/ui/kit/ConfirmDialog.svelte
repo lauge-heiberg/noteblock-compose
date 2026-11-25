@@ -10,7 +10,7 @@
     <h2>{question.title}</h2>
     <p>{question.text}</p>
     <div>
-      <Button onclick={() => question.answer(false)}>Annuller</Button>
+      <Button onclick={() => question.answer(false)}>Cancel</Button>
       <Button tone="red" onclick={() => question.answer(true)}>{question.yes}</Button>
     </div>
   </dialog>

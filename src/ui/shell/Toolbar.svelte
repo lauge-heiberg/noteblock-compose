@@ -12,7 +12,7 @@
 
   async function startOver() {
     const empty = composer.song.lanes.every((l) => !l.notes.length);
-    if (empty || (await confirm({ title: 'Start en ny sang?', text: 'Den du har nu bliver væk.', yes: 'Ny sang' }))) {
+    if (empty || (await confirm({ title: 'Start a new song?', text: 'It takes the place of the one you have now.', yes: 'New song' }))) {
       composer.newSong();
     }
   }
@@ -20,20 +20,20 @@
 
 <header>
   <h1 class="label"><img src={texture('redstone/noteblock')} alt="" /> Noteblock Compose</h1>
-  <Button tone={composer.playing ? 'red' : 'green'} data-tip={`${composer.playing ? 'Stop' : 'Afspil'}\nMellemrum`} onclick={() => composer.togglePlay()}>
+  <Button tone={composer.playing ? 'red' : 'green'} data-tip={`${composer.playing ? 'Stop' : 'Play'}\nSpace`} onclick={() => composer.togglePlay()}>
     <Icon name={composer.playing ? 'stop' : 'play'} />
-    <span class="play">{composer.playing ? 'Stop' : 'Afspil'}</span>
+    <span class="play">{composer.playing ? 'Stop' : 'Play'}</span>
   </Button>
 
   <div class="group">
-    <span class="label">Lyd</span>
-    <Slider label="Lyd" min={0} max={100} value={Math.round(composer.volume * 100)} onchange={(v) => (composer.volume = v / 100)} />
+    <span class="label">Volume</span>
+    <Slider label="Volume" min={0} max={100} value={Math.round(composer.volume * 100)} onchange={(v) => (composer.volume = v / 100)} />
   </div>
   <div class="group">
-    <span class="label">Slag</span>
+    <span class="label">Beat</span>
     <Slider
-      label="Game ticks pr. slag"
-      tip={'Game ticks pr. slag\nDer er 20 på et sekund\nUlige tal kræver mere end repeatere'}
+      label="Game ticks per beat"
+      tip={'Game ticks per beat\nThere are 20 in a second\nOdd numbers need more than repeaters'}
       unit="gt"
       knob={48}
       width={10}
@@ -41,10 +41,10 @@
       value={ticks}
       onchange={(ticksPerBeat, gesture) => composer.setTempo({ ticksPerBeat }, gesture)}
     />
-    <span class="label">Takt</span>
+    <span class="label">Bar</span>
     <Slider
-      label="Slag pr. takt"
-      tip="Slag pr. takt"
+      label="Beats per bar"
+      tip="Beats per bar"
       knob={32}
       width={6}
       {...BEATS_PER_BAR}
@@ -52,10 +52,10 @@
       onchange={(beatsPerBar, gesture) => composer.setTempo({ beatsPerBar }, gesture)}
     />
   </div>
-  <output class="screen bevel sunken slot" data-tip={`Slag i minuttet\nEt slag varer ${beatSeconds(ticks)} s`}>
+  <output class="screen bevel sunken slot" data-tip={`Beats per minute\nA beat lasts ${beatSeconds(ticks)} s`}>
     {formatBpm(bpm(ticks))} <small>BPM</small>
   </output>
-  <div class="end"><Button onclick={startOver}>Ny sang</Button></div>
+  <div class="end"><Button onclick={startOver}>New song</Button></div>
 </header>
 
 <style>

@@ -17,8 +17,8 @@
   class={['note label', { selected: composer.isSelected(lane.id, note.beat), playing: !lane.muted && composer.beat === note.beat }]}
   style:top="{yOf(note.beat)}px"
   style:background-image={cssTexture('redstone/noteblock')}
-  aria-label="{inst.name} {noteLabel(inst, note.pitch)}, {note.pitch} klik, slag {note.beat + 1}"
-  data-tip={`${inst.name}, ${note.pitch} klik\nKlik for at høre\nTræk til siden for at stemme\nDelete fjerner den`}
+  aria-label="{inst.name} {noteLabel(inst, note.pitch)}, {note.pitch} clicks, beat {note.beat + 1}"
+  data-tip={`${inst.name}, ${note.pitch} ${note.pitch === 1 ? 'click' : 'clicks'}\nClick to listen\nDrag left or right to tune\nDelete removes it`}
   {@attach drag(() => ({
     axis: 'x',
     from: () => note.pitch,

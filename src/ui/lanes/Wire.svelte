@@ -49,8 +49,8 @@
     type="button"
     class="line"
     style:background-image={cssTexture('redstone/dust')}
-    aria-label="Pause på {beats} slag"
-    data-tip={`${beats} slag\n${describeDelay(built)}\nTræk ned eller op for at ændre\nKlik for at skrive det i slag`}
+    aria-label="Delay of {beats} {beats === 1 ? 'beat' : 'beats'}"
+    data-tip={`${beats} ${beats === 1 ? 'beat' : 'beats'}\n${describeDelay(built)}\nDrag down or up to change\nClick to type it in beats`}
     {@attach drag(() => ({
       axis: 'y',
       from: () => beats,
@@ -64,7 +64,7 @@
     {/each}
   </button>
   {#if typing}
-    <input class="slot bevel sunken" type="number" min={minGap(index)} step="1" value={beats} aria-label="Slag" {@attach focus} onblur={commit} onkeydown={key} />
+    <input class="slot bevel sunken" type="number" min={minGap(index)} step="1" value={beats} aria-label="Beats" {@attach focus} onblur={commit} onkeydown={key} />
   {:else}
     <span class="label">{formatDelay(built)}</span>
   {/if}

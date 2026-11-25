@@ -25,7 +25,7 @@
     const count = lane.notes.length;
     const sure =
       !count ||
-      (await confirm({ title: `Slet ${lane.name}?`, text: `${count} ${count === 1 ? 'node' : 'noder'} ryger med.`, yes: 'Slet' }));
+      (await confirm({ title: `Delete ${lane.name}?`, text: `Its ${count} ${count === 1 ? 'note goes' : 'notes go'} with it.`, yes: 'Delete' }));
     if (sure) composer.removeLane(lane.id);
   }
 </script>
@@ -37,17 +37,17 @@
         class="label"
         value={lane.name}
         maxlength="40"
-        aria-label="Banens navn"
+        aria-label="Lane name"
         onchange={rename}
         onkeydown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
       />
       {#if composer.song.lanes.length > 1}
-        <Button square tone="red" tip="Slet bane" onclick={remove}><Icon name="cross" /></Button>
+        <Button square tone="red" tip="Delete lane" onclick={remove}><Icon name="cross" /></Button>
       {/if}
     </div>
     <div class="row">
       <InstrumentPicker {lane} />
-      <Button square tone={lane.muted ? 'red' : 'stone'} tip={lane.muted ? 'Slå lyd til' : 'Slå lyd fra'} aria-pressed={lane.muted} onclick={() => composer.setLane(lane.id, { muted: !lane.muted })}>
+      <Button square tone={lane.muted ? 'red' : 'stone'} tip={lane.muted ? 'Unmute' : 'Mute'} aria-pressed={lane.muted} onclick={() => composer.setLane(lane.id, { muted: !lane.muted })}>
         <Icon name={lane.muted ? 'muted' : 'sound'} />
       </Button>
     </div>
@@ -58,8 +58,8 @@
       type="button"
       class="input"
       style:background-image={cssTexture('redstone/input')}
-      aria-label="Start på linjen"
-      data-tip={'Start på linjen\nTræk ned eller op for pause før første node'}
+      aria-label="Start of the line"
+      data-tip={'Start of the line\nDrag down or up for beats before the first note'}
       {@attach drag(() => ({
         axis: 'y',
         from: () => lane.start,
@@ -75,7 +75,7 @@
     {/each}
 
     <div class="append" style:top="{yOf(appendBeat(lane)) - (lane.notes.length ? TILE - 8 : -8)}px">
-      <Button square tip={'Tilføj node\nEt slag efter den sidste'} onclick={() => composer.appendNote(lane)}><Icon name="plus" /></Button>
+      <Button square tip={'Add a note\nA beat after the last one'} onclick={() => composer.appendNote(lane)}><Icon name="plus" /></Button>
     </div>
   </div>
 </section>

@@ -29,26 +29,26 @@ const define = (
 ): Instrument => ({ id, name, block, sound, texture, lowest });
 
 export const INSTRUMENTS: readonly Instrument[] = [
-  define('harp', 'Harpe', 'Jord, eller alle andre blokke', 'harp', 'dirt', 54),
-  define('bass', 'Bas', 'Egeplanker', 'bass', 'planks', 30),
-  define('basedrum', 'Stortromme', 'Sten', 'bd', 'stone', null),
-  define('snare', 'Lilletromme', 'Sand', 'snare', 'sand', null),
-  define('hat', 'Hihat', 'Glas', 'hat', 'glass', null),
-  define('guitar', 'Guitar', 'Hvid uld', 'guitar', 'wool', 42),
-  define('flute', 'Fløjte', 'Ler', 'flute', 'clay', 66),
-  define('bell', 'Klokke', 'Guldblok', 'bell', 'gold', 78),
-  define('chime', 'Klokkespil', 'Pakket is', 'icechime', 'ice', 78),
-  define('xylophone', 'Xylofon', 'Knogleblok', 'xylobone', 'bone', 78),
-  define('iron_xylophone', 'Jernxylofon', 'Jernblok', 'iron_xylophone', 'iron', 54),
-  define('cow_bell', 'Koklokke', 'Sjælesand', 'cow_bell', 'soul_sand', 66),
-  define('didgeridoo', 'Didgeridoo', 'Græskar', 'didgeridoo', 'pumpkin', 30),
-  define('bit', 'Bit', 'Smaragdblok', 'bit', 'emerald', 54),
-  define('banjo', 'Banjo', 'Høballe', 'banjo', 'hay', 54),
-  define('pling', 'Pling', 'Glødesten', 'pling', 'glowstone', 54),
-  define('trumpet', 'Trompet', 'Kobberblok', 'trumpet', 'copper', 54),
-  define('trumpet_exposed', 'Eksponeret trompet', 'Eksponeret kobber', 'trumpet_exposed', 'copper_exposed', 54),
-  define('trumpet_weathered', 'Forvitret trompet', 'Forvitret kobber', 'trumpet_weathered', 'copper_weathered', 42),
-  define('trumpet_oxidized', 'Oxideret trompet', 'Oxideret kobber', 'trumpet_oxidized', 'copper_oxidized', 42),
+  define('harp', 'Harp', 'Dirt, or any other block', 'harp', 'dirt', 54),
+  define('bass', 'Bass', 'Oak Planks', 'bass', 'planks', 30),
+  define('basedrum', 'Bass Drum', 'Stone', 'bd', 'stone', null),
+  define('snare', 'Snare Drum', 'Sand', 'snare', 'sand', null),
+  define('hat', 'Hat', 'Glass', 'hat', 'glass', null),
+  define('guitar', 'Guitar', 'White Wool', 'guitar', 'wool', 42),
+  define('flute', 'Flute', 'Clay', 'flute', 'clay', 66),
+  define('bell', 'Bell', 'Block of Gold', 'bell', 'gold', 78),
+  define('chime', 'Chime', 'Packed Ice', 'icechime', 'ice', 78),
+  define('xylophone', 'Xylophone', 'Bone Block', 'xylobone', 'bone', 78),
+  define('iron_xylophone', 'Iron Xylophone', 'Block of Iron', 'iron_xylophone', 'iron', 54),
+  define('cow_bell', 'Cow Bell', 'Soul Sand', 'cow_bell', 'soul_sand', 66),
+  define('didgeridoo', 'Didgeridoo', 'Pumpkin', 'didgeridoo', 'pumpkin', 30),
+  define('bit', 'Bit', 'Block of Emerald', 'bit', 'emerald', 54),
+  define('banjo', 'Banjo', 'Hay Bale', 'banjo', 'hay', 54),
+  define('pling', 'Pling', 'Glowstone', 'pling', 'glowstone', 54),
+  define('trumpet', 'Trumpet', 'Block of Copper', 'trumpet', 'copper', 54),
+  define('trumpet_exposed', 'Exposed Trumpet', 'Exposed Copper', 'trumpet_exposed', 'copper_exposed', 54),
+  define('trumpet_weathered', 'Weathered Trumpet', 'Weathered Copper', 'trumpet_weathered', 'copper_weathered', 42),
+  define('trumpet_oxidized', 'Oxidized Trumpet', 'Oxidized Copper', 'trumpet_oxidized', 'copper_oxidized', 42),
 ];
 
 export const DEFAULT_INSTRUMENT = INSTRUMENTS[0]!;
@@ -79,6 +79,6 @@ export function noteName(inst: Instrument, pitch: number): string | null {
 export const noteLabel = (inst: Instrument, pitch: number): string => noteName(inst, pitch) ?? `${pitch}`;
 
 export const rangeLabel = (inst: Instrument): string =>
-  inst.lowest === null ? 'Tromme, 0-24' : `${noteName(inst, 0)} til ${noteName(inst, MAX_PITCH)}`;
+  inst.lowest === null ? 'Drum, 0-24' : `${noteName(inst, 0)} to ${noteName(inst, MAX_PITCH)}`;
 
 export const clampPitch = (pitch: number): number => Math.min(MAX_PITCH, Math.max(0, Math.round(pitch)));
