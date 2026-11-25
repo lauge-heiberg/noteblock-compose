@@ -41,6 +41,16 @@
       value={ticks}
       onchange={(ticksPerBeat, gesture) => composer.setTempo({ ticksPerBeat }, gesture)}
     />
+    <span class="label">Takt</span>
+    <Slider
+      label="Slag pr. takt"
+      tip="Slag pr. takt"
+      knob={32}
+      width={6}
+      {...BEATS_PER_BAR}
+      value={beats}
+      onchange={(beatsPerBar, gesture) => composer.setTempo({ beatsPerBar }, gesture)}
+    />
   </div>
   <div class="end"><Button onclick={startOver}>Ny sang</Button></div>
 </header>
