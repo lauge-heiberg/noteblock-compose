@@ -3,6 +3,7 @@
   import ConfirmDialog from '../kit/ConfirmDialog.svelte';
   import Tooltip from '../kit/Tooltip.svelte';
   import LaneView from '../lanes/LaneView.svelte';
+  import Toolbar from './Toolbar.svelte';
 
   // Right click erases in the roll, so the browser's menu only opens on text.
   const contextmenu = (e: MouseEvent) => {
@@ -13,6 +14,7 @@
 <svelte:window onkeydown={handleShortcut} oncontextmenu={contextmenu} />
 
 <div class="app">
+  <Toolbar />
   <div class="work">
     <LaneView />
   </div>
