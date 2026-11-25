@@ -52,6 +52,9 @@
       onchange={(beatsPerBar, gesture) => composer.setTempo({ beatsPerBar }, gesture)}
     />
   </div>
+  <output class="screen bevel sunken slot" data-tip={`Slag i minuttet\nEt slag varer ${beatSeconds(ticks)} s`}>
+    {formatBpm(bpm(ticks))} <small>BPM</small>
+  </output>
   <div class="end"><Button onclick={startOver}>Ny sang</Button></div>
 </header>
 
@@ -65,4 +68,9 @@
   .play { width: 36px; text-align: center; }
   .group { display: flex; align-items: center; gap: 8px; }
   .end { margin-left: auto; }
+  .screen {
+    width: 104px; height: calc(var(--u) * 2); padding: 0 10px; display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+    color: var(--screen); font-size: 20px;
+  }
+  .screen small { opacity: 0.65; }
 </style>
