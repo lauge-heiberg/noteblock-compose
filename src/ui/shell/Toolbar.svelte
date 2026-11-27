@@ -37,6 +37,7 @@
       unit="gt"
       knob={48}
       width={10}
+      tone={ticks % 2 ? 'orange' : 'stone'}
       {...TICKS_PER_BEAT}
       value={ticks}
       onchange={(ticksPerBeat, gesture) => composer.setTempo({ ticksPerBeat }, gesture)}
