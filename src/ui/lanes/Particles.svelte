@@ -36,7 +36,7 @@
 {/each}
 
 <style>
-  span { position: absolute; left: 50%; margin: -20px 0 0 -12px; z-index: 2; pointer-events: none; animation: rise 1.4s ease-out forwards; }
+  span { position: absolute; left: 50%; margin: -20px 0 0 -12px; z-index: 2; pointer-events: none; animation: rise 0.8s ease-out forwards; }
   @keyframes rise {
     from { transform: translateY(12px); }
     60% { opacity: 1; }
