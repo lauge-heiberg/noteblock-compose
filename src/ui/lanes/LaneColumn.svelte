@@ -9,6 +9,7 @@
   import Icon from '../kit/Icon.svelte';
   import InstrumentPicker from './InstrumentPicker.svelte';
   import NoteBlock from './NoteBlock.svelte';
+  import Particles from './Particles.svelte';
   import { TILE, yOf } from './scale';
   import Wire from './Wire.svelte';
 
@@ -77,6 +78,7 @@
     <div class="append" style:top="{yOf(appendBeat(lane)) - (lane.notes.length ? TILE - 8 : -8)}px">
       <Button square tip={'Add a note\nA beat after the last one'} onclick={() => composer.appendNote(lane)}><Icon name="plus" /></Button>
     </div>
+    <Particles laneId={lane.id} />
   </div>
 </section>
 

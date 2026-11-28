@@ -4,8 +4,8 @@ demoen virker, men koden er noget rod. så: forfra, og ordentligt denne gang
 
 ## det skal den kunne
 
-- baner med note blokke, hver bane er en redstone linje
-- piano roll, man skal kunne spille på tastaturet
+- ~~baner med note blokke, hver bane er en redstone linje~~ yay!
+- piano roll (NÆSTE), man skal kunne spille på tastaturet
 - alt skal kunne bygges i minecraft!! ellers er det lidt ligegyldigt
 - tempo i ticks pr slag
 - mere minecraft. ALT skal ligne minecraft. den røde luk knap fra demoen er god, mere af det
@@ -20,9 +20,9 @@ demoen virker, men koden er noget rod. så: forfra, og ordentligt denne gang
 ## husk
 
 - kun mojangs egne lyde (vi har fået lov)
-- tegn selv teksturerne
+- ~~tegn selv teksturerne~~ det tog lidt
 - ~~tests til det med noder og repeatere~~ yay
-- fortryd knap (historikken er der, mangler selve knappen)
+- ~~fortryd~~ ctrl+z
 
 ## ved ikke endnu
 
