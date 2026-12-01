@@ -226,6 +226,27 @@ class Composer {
     this.#listeners.forEach((listener) => listener(sound));
   }
 
+  // ---- the piano roll ----
+
+  get rollOpen(): boolean {
+    return this.#settings.rollOpen;
+  }
+
+  /** The lane in the piano roll: the one picked, or the first if it's gone. */
+  get rollLane(): Lane {
+    return songs.findLane(this.#song, this.#settings.rollLane) ?? this.#song.lanes[0]!;
+  }
+
+  openRoll(laneId: string = this.rollLane.id): void {
+    this.#settings.rollLane = laneId;
+    this.#settings.rollOpen = true;
+    saveSettings(this.#settings);
+  }
+
+  closeRoll(): void {
+    this.#settings.rollOpen = false;
+    saveSettings(this.#settings);
+  }
 }
 
 export const composer = new Composer();
