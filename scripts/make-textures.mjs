@@ -293,6 +293,9 @@ const gui = {
     return t;
   },
 
+  /** Piano keys: quartz and blackstone. */
+  quartz: () => surface(139, ['#dfdad2', '#e8e4dd', '#efece6', '#f5f3ee'], [2, 7]),
+  blackstone: () => surface(149, ['#1d1b20', '#232127', '#29262d', '#302d35'], [3, 5]),
 };
 
 // ---- output ----
