@@ -3,6 +3,7 @@
   import ConfirmDialog from '../kit/ConfirmDialog.svelte';
   import Tooltip from '../kit/Tooltip.svelte';
   import LaneView from '../lanes/LaneView.svelte';
+  import PianoRoll from '../roll/PianoRoll.svelte';
   import Toolbar from './Toolbar.svelte';
 
   // Right click erases in the roll, so the browser's menu only opens on text.
@@ -17,6 +18,7 @@
   <Toolbar />
   <div class="work">
     <LaneView />
+    <PianoRoll />
   </div>
 </div>
 <ConfirmDialog />
