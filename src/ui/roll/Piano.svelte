@@ -92,7 +92,7 @@
 <style>
   .piano { position: relative; overflow: hidden; background: #08080a; cursor: pointer; touch-action: none; }
   .key { position: absolute; top: 0; }
-  .white { background: linear-gradient(transparent 98px, #0004 98px), url('../../../assets/textures/gui/quartz.png') 0 0 / 32px; color: #44454b; }
+  .white { background: linear-gradient(transparent 106px, #0004 106px), url('../../../assets/textures/gui/quartz.png') 0 0 / 32px; color: #44454b; }
   .black {
     z-index: 1; background: url('../../../assets/textures/gui/blackstone.png') 0 0 / 32px; color: #c9cad0;
     box-shadow: inset 2px 0 0 #45424c, inset -2px 0 0 #121014, inset 0 -8px 0 #45424c, inset 0 -10px 0 #121014;

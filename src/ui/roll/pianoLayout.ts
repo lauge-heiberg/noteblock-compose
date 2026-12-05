@@ -5,10 +5,10 @@
 
 import { PITCHES, isBlackKey, pitchClass } from '../../core/instruments';
 
-export const KEY_HEIGHT = 116;
-export const BLACK_HEIGHT = 66;
+export const KEY_HEIGHT = 124;
+export const BLACK_HEIGHT = 74;
 /** The bottom of the white fronts; their points hang below, inside the key bed. */
-export const FRONT = 106;
+export const FRONT = 114;
 const GAP = 2; // between keys
 
 export interface Key {
@@ -33,7 +33,7 @@ export function pianoKeys(col: number): Key[] {
 }
 
 /** How much narrower than its column a black key is, on each side. */
-const inset = (col: number) => Math.max(2, even(col / 10));
+const inset = (col: number) => Math.max(2, even(col / 12));
 
 function blackKey(pitch: number, col: number): Key {
   const width = col - 2 * inset(col);
