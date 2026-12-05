@@ -88,3 +88,30 @@
     </div>
   {/each}
 </div>
+
+<style>
+  .piano { position: relative; overflow: hidden; background: #08080a; cursor: pointer; touch-action: none; }
+  .key { position: absolute; top: 0; }
+  .white { background: linear-gradient(transparent 98px, #0004 98px), url('../../../assets/textures/gui/quartz.png') 0 0 / 32px; color: #44454b; }
+  .black {
+    z-index: 1; background: url('../../../assets/textures/gui/blackstone.png') 0 0 / 32px; color: #c9cad0;
+    box-shadow: inset 2px 0 0 #45424c, inset -2px 0 0 #121014, inset 0 -8px 0 #45424c, inset 0 -10px 0 #121014;
+  }
+  .white:hover { filter: brightness(0.93); }
+  .black:hover { filter: brightness(1.3); }
+  .white.lit { background-color: #ffcf5a; background-blend-mode: multiply; filter: none; }
+  .black.lit { background-color: #ffb347; background-blend-mode: screen; color: #000; filter: none; }
+  .spare { filter: brightness(0.35) !important; cursor: default; }
+
+  kbd {
+    position: absolute; top: 4px; translate: -50% 0; width: 18px; height: 24px; padding-left: 2px;
+    font: inherit; line-height: 18px; text-align: center;
+    background: #fff; color: #222; border: 2px solid #55565c; border-bottom-width: 4px;
+  }
+  .black kbd { background: #35323b; color: #fff; border-color: #77737f; }
+  span { position: absolute; bottom: 22px; translate: -50% 0; text-align: center; line-height: 14px; }
+  .black span { bottom: 10px; }
+  b { font-weight: 400; color: #a35a12; }
+  .black b { color: var(--odd); }
+  .black.lit b { color: #000; }
+</style>
