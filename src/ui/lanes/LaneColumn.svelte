@@ -15,6 +15,8 @@
 
   let { lane, height }: { lane: Lane; height: number } = $props();
 
+  let inRoll = $derived(composer.rollOpen && composer.rollLane.id === lane.id);
+
   function rename(e: Event) {
     const input = e.target as HTMLInputElement;
     const name = input.value.trim();
@@ -48,6 +50,9 @@
     </div>
     <div class="row">
       <InstrumentPicker {lane} />
+      <Button square tone={inRoll ? 'green' : 'stone'} tip={inRoll ? 'Shown in the piano roll' : 'Show in the piano roll'} aria-pressed={inRoll} onclick={() => composer.openRoll(lane.id)}>
+        <Icon name="piano" />
+      </Button>
       <Button square tone={lane.muted ? 'red' : 'stone'} tip={lane.muted ? 'Unmute' : 'Mute'} aria-pressed={lane.muted} onclick={() => composer.setLane(lane.id, { muted: !lane.muted })}>
         <Icon name={lane.muted ? 'muted' : 'sound'} />
       </Button>
