@@ -27,6 +27,13 @@
 
   export const scrollBy = (pixels: number) => view.scrollBy(0, pixels);
 
+  // Keep the playbar in view.
+  $effect(() => {
+    if (composer.position === null) return;
+    const y = composer.position * ROW;
+    if (y < view.scrollTop || y > view.scrollTop + viewHeight - ROW * 2) view.scrollTop = y - ROW;
+  });
+
   function cellAt(e: PointerEvent): Cell & { inside: boolean } {
     const box = view.getBoundingClientRect();
     const pitch = Math.floor((e.clientX - box.left) / col);
@@ -111,6 +118,9 @@
       </div>
     {/each}
 
+    {#if composer.position !== null}
+      <div class="playbar" style:transform="translateY({composer.position * ROW}px)"></div>
+    {/if}
   </div>
 </div>
 
