@@ -26,6 +26,8 @@ function shortcut(e: KeyboardEvent): (() => void) | undefined {
   switch (e.key) {
     case ' ':
       return e.repeat ? () => {} : () => composer.togglePlay();
+    case 'Escape':
+      return () => (composer.selected ? composer.deselect() : composer.closeRoll());
   }
   if (!composer.selected) return undefined;
   switch (e.key) {
