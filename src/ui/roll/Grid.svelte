@@ -143,6 +143,7 @@
     border: 2px solid var(--outline); 
   }
   /* The name stays readable on any block. */
+  .note span { padding: 2px 0 2px 2px; background: #000000b8; text-shadow: none; }
   .small span { padding: 1px; font-size: 8px; }
   .playing { border-color: var(--lit); filter: brightness(1.25); }
   .playbar { position: absolute; left: 0; right: 0; top: -1px; height: 3px; background: var(--redstone); pointer-events: none; }
