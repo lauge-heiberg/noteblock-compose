@@ -16,7 +16,7 @@
   let lane = $derived(composer.rollLane);
   let inst = $derived(instrument(lane.instrument));
   // Columns as wide as fit in most of the window, in steps of 4 pixels.
-  let col = $derived(Math.min(MAX_COL, Math.max(MIN_COL, Math.floor((windowWidth * 0.6 - AROUND) / PITCHES / 4) * 4)));
+  let col = $derived(Math.min(MAX_COL, Math.max(MIN_COL, Math.floor((windowWidth * 0.7 - AROUND) / PITCHES / 4) * 4)));
 </script>
 
 <svelte:window bind:innerWidth={windowWidth} />
