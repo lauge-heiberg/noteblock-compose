@@ -27,6 +27,9 @@
       <img src={texture(`block/${inst.texture}`)} alt="" />
       <h2 class="label">{lane.name}</h2>
       <span class="label">{inst.name}, {rangeLabel(inst)}</span>
+      <Button square tone={composer.playing ? 'red' : 'green'} tip={`${composer.playing ? 'Stop' : 'Play'}\nSpace`} onclick={() => composer.togglePlay()}>
+        <Icon name={composer.playing ? 'stop' : 'play'} />
+      </Button>
       <Button square tone="red" tip={'Fold the piano roll away\nEsc'} onclick={() => composer.closeRoll()}><Icon name="collapse" /></Button>
     </header>
     <div class="roll">
