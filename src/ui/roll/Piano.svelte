@@ -68,7 +68,7 @@
   onpointercancel={release}
 />
 
-<div class="piano" style:width="{col * 25}px" style:height="{KEY_HEIGHT}px" role="group" aria-label="Piano" onpointerdown={press} {onwheel}>
+<div class={['piano', { narrow: col < 20 }]} style:width="{col * 25}px" style:height="{KEY_HEIGHT}px" role="group" aria-label="Piano" onpointerdown={press} {onwheel}>
   {#each keys as key (key.pitch)}
     <div
       class={['key', key.black ? 'black' : 'white', { lit: lit.has(key.pitch), spare: !key.playable }]}
@@ -108,7 +108,10 @@
     font: inherit; line-height: 18px; text-align: center;
     background: #fff; color: #222; border: 2px solid #55565c; border-bottom-width: 4px;
   }
-  .black kbd { background: #35323b; color: #fff; border-color: #77737f; }
+  /* No room for boxes: just the letters. */
+  .narrow kbd { width: auto; padding: 0; border-color: transparent; background: none; }
+  .piano:not(.narrow) .black kbd { background: #35323b; color: #fff; border-color: #77737f; }
+  .narrow .black kbd { color: #fff; }
   span { position: absolute; bottom: 22px; translate: -50% 0; text-align: center; line-height: 14px; }
   .black span { bottom: 10px; }
   b { font-weight: 400; color: #a35a12; }
