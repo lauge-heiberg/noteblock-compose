@@ -54,7 +54,7 @@
     />
   </div>
   <output class="screen bevel sunken slot" data-tip={`Beats per minute\nA beat lasts ${beatSeconds(ticks)} s`}>
-    {formatBpm(bpm(ticks))} <small>BPM</small>
+    {formatBpm(bpm(ticks))} <small class="tiny">BPM</small>
   </output>
   <div class="end"><Button onclick={startOver}>New song</Button></div>
 </header>
@@ -66,12 +66,12 @@
   }
   h1 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 24px; font-weight: 400; white-space: nowrap; }
   h1 img { width: 32px; height: 32px; }
-  .play { width: 36px; text-align: center; }
+  .play { width: 44px; text-align: center; }
   .group { display: flex; align-items: center; gap: 8px; }
   .end { margin-left: auto; }
   .screen {
     width: 104px; height: calc(var(--u) * 2); padding: 0 10px; display: flex; align-items: center; justify-content: flex-end; gap: 6px;
-    color: var(--screen); font-size: 20px;
+    color: var(--screen); font-size: 16px;
   }
   .screen small { opacity: 0.65; }
 </style>
