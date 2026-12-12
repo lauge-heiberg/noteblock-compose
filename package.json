@@ -9,10 +9,12 @@
     "preview": "vite preview",
     "test": "vitest run",
     "check": "svelte-check --tsconfig ./tsconfig.json",
-    "textures": "node scripts/make-textures.mjs"
+    "textures": "node scripts/make-textures.mjs",
+    "fonts": "node scripts/make-fonts.mjs"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "opentype.js": "^2.0.2",
     "svelte": "^5.63.0",
     "svelte-check": "^4.8.2",
     "typescript": "^6.0.3",
