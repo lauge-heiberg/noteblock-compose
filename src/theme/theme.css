@@ -1,6 +1,7 @@
 /* The look of the whole app. Components use these and pick no colours of their
    own. One pixel of art is 2 screen pixels in the interface and 3 on blocks. */
 @font-face { font-family: 'Noteblock'; src: url('../../assets/fonts/noteblock.otf'); }
+@font-face { font-family: 'Noteblock Small'; src: url('../../assets/fonts/noteblock-small.otf'); }
 
 :root {
   --u: 16px; /* the unit everything is sized in */
@@ -31,6 +32,9 @@ body { overflow: hidden; background: var(--outline); user-select: none; }
 button, input { font: inherit; color: inherit; margin: 0; padding: 0; }
 input { user-select: text; }
 :focus-visible { outline: var(--px) solid var(--text); outline-offset: 0; }
+
+/* Note names and numbers, where room is tight. */
+.tiny { font-family: 'Noteblock Small', 'Noteblock', system-ui, sans-serif; font-size: 16px; }
 
 /* Text with the game's hard drop shadow. */
 .label { text-shadow: var(--px) var(--px) 0 var(--shadow); }

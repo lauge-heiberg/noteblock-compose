@@ -121,6 +121,32 @@ $ ..#.. .#### #.#.. .###. ..#.# ####. ..#..
 \` #. .# .. .. .. .. ..
 `;
 
+// 5 rows tall, for note names and numbers where room is tight.
+const SMALL = `
+A .#. #.# ### #.# #.#
+B ##. #.# ##. #.# ##.
+C ### #.. #.. #.. ###
+D ##. #.# #.# #.# ##.
+E ### #.. ##. #.. ###
+F ### #.. ##. #.. #..
+G #### #... #.## #..# ####
+M #...# ##.## #.#.# #...# #...#
+P ### #.# ### #.. #..
+T ### .#. .#. .#. .#.
+0 ### #.# #.# #.# ###
+1 ##. .#. .#. .#. ###
+2 ### ..# ### #.. ###
+3 ### ..# .## ..# ###
+4 #.# #.# ### ..# ..#
+5 ### #.. ### ..# ###
+6 ### #.. ### #.# ###
+7 ### ..# ..# .#. .#.
+8 ### #.# ### #.# ###
+9 ### #.# ### ..# ###
+# .#.#. ##### .#.#. ##### .#.#.
+- ... ... ### ... ...
+`;
+
 function font(familyName, source, rowsAboveBaseline, spaceWidth) {
   const glyphs = [
     new opentype.Glyph({ name: '.notdef', advanceWidth: 6 * UNIT, path: outline(['#####', '#...#', '#...#', '#...#', '#####'], 5) }),
@@ -159,6 +185,7 @@ const out = path.join(import.meta.dirname, '..', 'assets', 'fonts');
 fs.mkdirSync(out, { recursive: true });
 for (const [file, made] of [
   ['noteblock.otf', font('Noteblock', TEXT, 7, 4)],
+  ['noteblock-small.otf', font('Noteblock Small', SMALL, 5, 3)],
 ]) {
   fs.writeFileSync(path.join(out, file), Buffer.from(made.toArrayBuffer()));
   console.log(`Drew assets/fonts/${file}`);

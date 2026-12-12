@@ -109,7 +109,7 @@
     {/if}
     {#each lane.notes as note (note.beat)}
       <div
-        class={['cell note label', { playing: composer.beat === note.beat && !lane.muted, small: col < 28 }]}
+        class={['cell note label', { tiny: inst.lowest !== null, playing: composer.beat === note.beat && !lane.muted, small: col < 28 }]}
         style:left="{note.pitch * col}px"
         style:top="{note.beat * ROW}px"
         style:background-image={cssTexture(`block/${inst.texture}`)}

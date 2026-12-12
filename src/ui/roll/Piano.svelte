@@ -80,7 +80,7 @@
     >
       {#if key.playable}
         <kbd style:left="{key.column}px">{labels[key.pitch]}</kbd>
-        <span style:left="{key.front}px">
+        <span class="tiny" style:left="{key.front}px">
           {#if col >= 24 && noteName(inst, key.pitch)}{noteName(inst, key.pitch)}<br />{/if}
           <b>{key.pitch}</b>
         </span>

@@ -75,7 +75,7 @@
 >
   <span class="fill" style:width="calc({knob / 2}px + (100% - {knob}px) * {part})"></span>
   <span class={['knob bevel label', tone]} style:width="{knob}px" style:left="calc((100% - {knob}px) * {part})">
-    {value}{#if unit}<small>{unit}</small>{/if}
+    {value}{#if unit}<small class="tiny">{unit.toUpperCase()}</small>{/if}
   </span>
 </div>
 

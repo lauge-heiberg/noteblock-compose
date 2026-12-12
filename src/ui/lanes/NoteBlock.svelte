@@ -29,8 +29,8 @@
     },
   }))}
 >
-  <span>{noteLabel(inst, note.pitch)}</span>
-  {#if inst.lowest !== null}<small>{note.pitch}</small>{/if}
+  <span class={{ tiny: inst.lowest !== null }}>{noteLabel(inst, note.pitch)}</span>
+  {#if inst.lowest !== null}<small class="tiny">{note.pitch}</small>{/if}
 </button>
 
 <style>
