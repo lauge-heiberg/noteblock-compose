@@ -218,6 +218,12 @@ const redstone = {
     return t;
   },
 
+  /** The app's own icon: a note block with a note on it. */
+  logo() {
+    const note = ['..##..', '..#.#.', '..#..#', '..#...', '###...', '###...', '.#....'];
+    return redstone.noteblock().art(note, { '#': '#3a1408' }, 6, 5).art(note, { '#': '#ffb347' }, 5, 4);
+  },
+
   /** A line of dust running down, on see-through ground. */
   dust() {
     const rnd = random(79);

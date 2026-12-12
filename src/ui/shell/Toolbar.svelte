@@ -19,7 +19,7 @@
 </script>
 
 <header>
-  <h1 class="label"><img src={texture('redstone/noteblock')} alt="" /> Noteblock Compose</h1>
+  <h1 class="label"><img src={texture('redstone/logo')} alt="" /> Noteblock Compose</h1>
   <Button tone={composer.playing ? 'red' : 'green'} data-tip={`${composer.playing ? 'Stop' : 'Play'}\nSpace`} onclick={() => composer.togglePlay()}>
     <Icon name={composer.playing ? 'stop' : 'play'} />
     <span class="play">{composer.playing ? 'Stop' : 'Play'}</span>
