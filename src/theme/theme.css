@@ -1,5 +1,6 @@
 /* The look of the whole app. Components use these and pick no colours of their
    own. One pixel of art is 2 screen pixels in the interface and 3 on blocks. */
+@font-face { font-family: 'Noteblock'; src: url('../../assets/fonts/noteblock.otf'); }
 
 :root {
   --u: 16px; /* the unit everything is sized in */
@@ -15,7 +16,8 @@
   --lit: #ffe36b; /* what is playing now */
   --screen: #7dff8a;
 
-  font: 16px/1 monospace;
+  /* Pixel fonts: only ever sized in multiples of 8px, so they stay crisp. */
+  font: 16px/1 'Noteblock', system-ui, sans-serif;
   color: var(--text);
   image-rendering: pixelated;
   color-scheme: dark;
