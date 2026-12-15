@@ -13,7 +13,7 @@ export const bpm = (ticksPerBeat: number): number => (60 * TICKS_PER_SECOND) / t
 export const beatSeconds = (ticksPerBeat: number): number => ticksPerBeat / TICKS_PER_SECOND;
 
 /** Whole numbers as they are, others with one decimal: 150, 133.3. */
-export const formatBpm = (value: number): string => (Number.isInteger(value) ? `${value}` : value.toFixed(1));
+export const formatBpm = (value: number): string => `${Math.round(value * 10) / 10}`;
 
 /** What it takes to build a delay: repeaters, and a spare tick they can't do. */
 export interface Delay {
