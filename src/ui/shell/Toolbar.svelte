@@ -9,6 +9,8 @@
 
   let ticks = $derived(composer.song.ticksPerBeat);
   let beats = $derived(composer.song.beatsPerBar);
+  // The same speed counted in beats, in twos and in fours.
+  let tempos = $derived([1, 2, 4].map((n) => formatBpm(bpm(ticks) / n)));
 
   async function startOver() {
     const empty = composer.song.lanes.every((l) => !l.notes.length);
@@ -53,8 +55,8 @@
       onchange={(beatsPerBar, gesture) => composer.setTempo({ beatsPerBar }, gesture)}
     />
   </div>
-  <output class="screen bevel sunken slot" data-tip={`Beats per minute\nA beat lasts ${beatSeconds(ticks)} s`}>
-    {formatBpm(bpm(ticks))} <small class="tiny">BPM</small>
+  <output class="screen bevel sunken slot" data-tip={`Beats per minute\n${tempos[0]} if a beat is a quarter\n${tempos[1]} if it is an eighth\n${tempos[2]} if it is a sixteenth\nA beat lasts ${beatSeconds(ticks)} s`}>
+    {tempos.join('/')} <small class="tiny">BPM</small>
   </output>
   <div class="end"><Button onclick={startOver}>New song</Button></div>
 </header>
@@ -70,7 +72,7 @@
   .group { display: flex; align-items: center; gap: 8px; }
   .end { margin-left: auto; }
   .screen {
-    width: 104px; height: calc(var(--u) * 2); padding: 0 10px; display: flex; align-items: center; justify-content: flex-end; gap: 6px;
+    width: 224px; white-space: nowrap; height: calc(var(--u) * 2); padding: 0 10px; display: flex; align-items: center; justify-content: flex-end; gap: 6px;
     color: var(--screen); font-size: 16px;
   }
   .screen small { opacity: 0.65; }
