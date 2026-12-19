@@ -4,6 +4,7 @@
   import { composer } from '../../app/composer.svelte';
   import { MAX_PITCH, PITCHES, clampPitch, instrument, isBlackKey, noteLabel } from '../../core/instruments';
   import { noteAt, songLength, type Lane } from '../../core/song';
+  import { firstDrawn, lastDrawn } from '../kit/visible';
   import { cssTexture } from '../../theme/textures';
 
   let { lane, col }: { lane: Lane; col: number } = $props();
@@ -18,11 +19,15 @@
 
   let view: HTMLElement;
   let viewHeight = $state(0);
+  let scrolled = $state(0);
   let hover = $state.raw<Cell | null>(null);
   let stroke: { erase: boolean; at: Cell; gesture: symbol } | null = null;
 
   let inst = $derived(instrument(lane.instrument));
   let rows = $derived(Math.max(Math.ceil(viewHeight / ROW), songLength(composer.song) + SPARE_ROWS));
+  let first = $derived(firstDrawn(scrolled / ROW));
+  let last = $derived(lastDrawn((scrolled + viewHeight) / ROW));
+  let drawn = $derived(lane.notes.filter((n) => n.beat >= first && n.beat <= last));
   let bar = $derived(composer.song.beatsPerBar * ROW);
 
   export const scrollBy = (pixels: number) => view.scrollBy(0, pixels);
@@ -89,6 +94,7 @@
   bind:this={view}
   bind:clientHeight={viewHeight}
   class="view"
+  onscroll={() => (scrolled = view.scrollTop)}
   style:width="{col * PITCHES + 16}px"
   role="application"
   aria-label="Notes of {lane.name}, a row per beat"
@@ -107,7 +113,7 @@
     {#if hover}
       <div class="cell ghost" style:left="{hover.pitch * col}px" style:top="{hover.beat * ROW}px"></div>
     {/if}
-    {#each lane.notes as note (note.beat)}
+    {#each drawn as note (note.beat)}
       <div
         class={['cell note label', { tiny: inst.lowest !== null, playing: composer.beat === note.beat && !lane.muted, small: col < 28 }]}
         style:left="{note.pitch * col}px"
