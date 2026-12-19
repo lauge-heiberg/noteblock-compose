@@ -7,3 +7,4 @@ export const BEAT = TILE * 2;
 export const TOP = TILE + 8;
 
 export const yOf = (beat: number): number => TOP + beat * BEAT;
+export const beatAt = (y: number): number => (y - TOP) / BEAT;

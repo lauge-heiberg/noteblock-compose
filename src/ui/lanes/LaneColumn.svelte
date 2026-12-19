@@ -13,7 +13,19 @@
   import { TILE, yOf } from './scale';
   import Wire from './Wire.svelte';
 
-  let { lane, height }: { lane: Lane; height: number } = $props();
+  interface Props {
+    lane: Lane;
+    height: number;
+    /** The beats in view. */
+    first: number;
+    last: number;
+  }
+  let { lane, height, first, last }: Props = $props();
+
+  // A note is drawn with the wire before it, so either being in view will do.
+  let drawn = $derived(
+    [...lane.notes.keys()].filter((i) => lane.notes[i]!.beat >= first && lane.notes[i]!.beat - gapBefore(lane, i) <= last),
+  );
 
   let inRoll = $derived(composer.rollOpen && composer.rollLane.id === lane.id);
 
@@ -75,9 +87,9 @@
 
     {#if !lane.notes.length && lane.start > 0}<Wire {lane} index={0} beats={lane.start} />{/if}
     <!-- By place in the lane, not by beat: dragging a delay moves the same elements. -->
-    {#each lane.notes as note, i}
+    {#each drawn as i (i)}
       {#if gapBefore(lane, i) > 0}<Wire {lane} index={i} beats={gapBefore(lane, i)} />{/if}
-      <NoteBlock {lane} {note} />
+      <NoteBlock {lane} note={lane.notes[i]!} />
     {/each}
 
     <div class="append" style:top="{yOf(appendBeat(lane)) - (lane.notes.length ? TILE - 8 : -8)}px">

@@ -3,13 +3,17 @@
   import { appendBeat } from '../../core/song';
   import Button from '../kit/Button.svelte';
   import Icon from '../kit/Icon.svelte';
+  import { firstDrawn, lastDrawn } from '../kit/visible';
   import LaneColumn from './LaneColumn.svelte';
-  import { TILE, yOf } from './scale';
+  import { TILE, beatAt, yOf } from './scale';
 
   const HEAD = 90; // the lanes' heads, stuck to the top
 
   let view: HTMLElement;
   let viewHeight = $state(0);
+  let scrolled = $state(0);
+  let first = $derived(firstDrawn(beatAt(scrolled)));
+  let last = $derived(lastDrawn(beatAt(scrolled + viewHeight)));
   let end = $derived(Math.max(...composer.song.lanes.map(appendBeat)));
   let height = $derived(Math.max(viewHeight - HEAD - 16, yOf(end) + TILE * 3));
 
@@ -21,9 +25,9 @@
   });
 </script>
 
-<main bind:this={view} bind:clientHeight={viewHeight}>
+<main bind:this={view} bind:clientHeight={viewHeight} onscroll={() => (scrolled = view.scrollTop)}>
   <div class="lanes">
-    {#each composer.song.lanes as lane (lane.id)}<LaneColumn {lane} {height} />{/each}
+    {#each composer.song.lanes as lane (lane.id)}<LaneColumn {lane} {height} {first} {last} />{/each}
     {#if composer.position !== null}
       <div class="playbar" style:transform="translateY({HEAD + yOf(composer.position)}px)"></div>
     {/if}
