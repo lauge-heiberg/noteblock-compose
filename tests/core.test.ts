@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { firstSong } from '../src/core/firstSong';
 import { History } from '../src/core/history';
 import { INSTRUMENTS, instrument, isBlackKey, noteLabel, noteName, playbackRate } from '../src/core/instruments';
 import { VERSION, parse, serialize } from '../src/core/save';
@@ -149,5 +150,16 @@ describe('history', () => {
     expect(h.redo(0)).toBe(1);
     h.record(1);
     expect(h.redo(5)).toBeUndefined();
+  });
+});
+
+describe('first song', () => {
+  it('is Wet Hands, in range, and survives saving', () => {
+    const first = firstSong('a');
+    const [lane] = first.lanes;
+    expect(lane!.notes.map((n) => noteName(instrument('harp'), n.pitch)).join(' ')).toBe(
+      'A3 E4 A4 B4 C#5 B4 A4 E4 D4 F#4 C#5 E5 C#5 A4',
+    );
+    expect(parse(serialize(first))).toEqual(first);
   });
 });
