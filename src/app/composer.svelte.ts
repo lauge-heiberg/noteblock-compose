@@ -3,6 +3,7 @@
 
 import { AudioEngine } from '../audio/engine';
 import { Player } from '../audio/player';
+import { firstSong } from '../core/firstSong';
 import { History } from '../core/history';
 import { DEFAULT_PITCH, clampPitch } from '../core/instruments';
 import * as songs from '../core/song';
@@ -19,7 +20,7 @@ export interface Sound {
 const newId = (): string => Math.random().toString(36).slice(2, 10);
 
 class Composer {
-  #song = $state.raw<Song>(loadSong() ?? songs.newSong(newId()));
+  #song = $state.raw<Song>(loadSong() ?? firstSong(newId()));
   #settings = $state(loadSettings());
   #selection = $state.raw<{ laneId: string; beat: number } | null>(null);
   #position = $state<number | null>(null);
