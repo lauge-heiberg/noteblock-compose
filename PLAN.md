@@ -5,9 +5,9 @@ demoen virker, men koden er noget rod. så: forfra, og ordentligt denne gang
 ## det skal den kunne
 
 - ~~baner med note blokke, hver bane er en redstone linje~~ yay!
-- piano roll (NÆSTE), man skal kunne spille på tastaturet
+- ~~piano roll, man skal kunne spille på tastaturet~~ yay!!
 - alt skal kunne bygges i minecraft!! ellers er det lidt ligegyldigt
-- tempo i ticks pr slag
+- ~~tempo i ticks pr slag~~
 - mere minecraft. ALT skal ligne minecraft. den røde luk knap fra demoen er god, mere af det
 
 ## bruger
@@ -28,3 +28,9 @@ demoen virker, men koden er noget rod. så: forfra, og ordentligt denne gang
 
 - ~~gemme noder i ticks eller slag??~~ slag! så kan tempoet ikke skubbe dem skæve
 - eksport til schematic, senere måske
+
+## mangler
+
+- få den på nettet
+- gemme sange som filer
+- kopier/indsæt?
